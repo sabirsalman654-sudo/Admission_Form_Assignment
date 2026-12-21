@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admission Sign-up Form</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="page-header">
+    <!-- TODO: replace with your real roll number and name -->
+    <h1>Roll number: YOUR_ROLL_NUMBER</h1>
+    <h1>Name: YOUR_FULL_NAME</h1>
+  </header>
+
+  <main class="card">
+    <h2>Admission sign-up</h2>
+    <p class="hint">All fields are required.</p>
+
+    <form id="admissionForm" novalidate>
+
+      <!-- 1. Full name -->
+      <div class="field" id="field-fullName">
+        <label for="fullName">Full name</label>
+        <input type="text" id="fullName" name="fullName" placeholder="e.g. Ali Khan">
+        <span class="error" id="error-fullName"></span>
+      </div>
+
+      <!-- 2. Roll number -->
+      <div class="field" id="field-rollNumber">
+        <label for="rollNumber">Roll number</label>
+        <input type="text" id="rollNumber" name="rollNumber" placeholder="e.g. 12345">
+        <span class="error" id="error-rollNumber"></span>
+      </div>
+
+      <!-- 3. Email -->
+      <div class="field" id="field-email">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="e.g. ali@example.com">
+        <span class="error" id="error-email"></span>
+      </div>
+
+      <!-- 4. Mobile number -->
+      <div class="field" id="field-mobile">
+        <label for="mobile">Mobile number</label>
+        <input type="tel" id="mobile" name="mobile" placeholder="e.g. 03001234567">
+        <span class="error" id="error-mobile"></span>
+      </div>
+
+      <!-- 5. Date of birth -->
+      <div class="field" id="field-dob">
+        <label for="dob">Date of birth</label>
+        <input type="date" id="dob" name="dob">
+        <span class="error" id="error-dob"></span>
+      </div>
+
+      <!-- 6. Course -->
+      <div class="field" id="field-course">
+        <label for="course">Course</label>
+        <select id="course" name="course">
+          <option value="">-- Select a course --</option>
+          <option value="BS Computer Science">BS Computer Science</option>
+          <option value="BS Software Engineering">BS Software Engineering</option>
+          <option value="BS Data Science">BS Data Science</option>
+          <option value="BS Artificial Intelligence">BS Artificial Intelligence</option>
+          <option value="BBA">BBA</option>
+        </select>
+        <span class="error" id="error-course"></span>
+      </div>
+
+      <!-- 7. Gender -->
+      <div class="field" id="field-gender">
+        <span class="label-text" id="gender-label">Gender</span>
+        <div class="options" role="radiogroup" aria-labelledby="gender-label">
+          <label class="option"><input type="radio" name="gender" value="Male"> Male</label>
+          <label class="option"><input type="radio" name="gender" value="Female"> Female</label>
+          <label class="option"><input type="radio" name="gender" value="Other"> Other</label>
+        </div>
+        <span class="error" id="error-gender"></span>
+      </div>
+
+      <!-- 8. Interests -->
+      <div class="field" id="field-interests">
+        <span class="label-text" id="interests-label">Interests or subjects</span>
+        <div class="options" role="group" aria-labelledby="interests-label">
+          <label class="option"><input type="checkbox" name="interests" value="Programming"> Programming</label>
+          <label class="option"><input type="checkbox" name="interests" value="Web Development"> Web Development</label>
+          <label class="option"><input type="checkbox" name="interests" value="Databases"> Databases</label>
+          <label class="option"><input type="checkbox" name="interests" value="Artificial Intelligence"> Artificial Intelligence</label>
+        </div>
+        <span class="error" id="error-interests"></span>
+      </div>
+
+      <!-- 9. Address / statement of purpose -->
+      <div class="field" id="field-address">
+        <label for="address">Address or statement of purpose</label>
+        <textarea id="address" name="address" rows="4" placeholder="At least 20 characters"></textarea>
+        <span class="error" id="error-address"></span>
+      </div>
+
+      <!-- 10. Password -->
+      <div class="field" id="field-password">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="At least 8 characters" autocomplete="new-password">
+        <span class="error" id="error-password"></span>
+      </div>
+
+      <!-- 11. Confirm password -->
+      <div class="field" id="field-confirmPassword">
+        <label for="confirmPassword">Confirm password</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password">
+        <span class="error" id="error-confirmPassword"></span>
+      </div>
+
+      <!-- 12. Terms -->
+      <div class="field" id="field-terms">
+        <label class="option">
+          <input type="checkbox" id="terms" name="terms"> I agree to the terms and conditions
+        </label>
+        <span class="error" id="error-terms"></span>
+      </div>
+
+      <!-- 13 & 14. Buttons -->
+      <div class="buttons">
+        <button type="submit" id="submitBtn" class="btn btn-primary">Submit</button>
+        <button type="reset" id="resetBtn" class="btn btn-secondary">Reset</button>
+      </div>
+    </form>
+
+    <!-- Server response area -->
+    <section id="result" class="result" hidden aria-live="polite">
+      <p id="resultMessage" class="result-message"></p>
+      <pre id="resultJson"></pre>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
